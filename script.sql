@@ -1,0 +1,13 @@
+CREATE DATABASE campeonato;
+
+CREATE TABLE COMPETICAO {
+    id_competicao INT PRIMARY_KEY AUTO_INCREMENT
+    tipo_formato VARCHAR(20)
+    organizacao VARCHAR(10)
+    nome VARCHAR(50)
+}
+
+CREATE TABLE EDICAO {
+    id_edicao INT PRIMARY_KEY AUTO_INCREMENT
+    
+}
