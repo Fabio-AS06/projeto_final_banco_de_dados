@@ -15,7 +15,7 @@ CREATE TABLE EDICAO {
 };
 
 CREATE TABLE TIME {
-    nome_fantasia  VARCHAR(30),
+    nome_fantasia VARCHAR(30),
     id_time       INT PRIMARY_KEY AUTO_INCREMENT,
     data_fundacao DATE,
     estado_pais   VARCHAR(20),
@@ -25,21 +25,21 @@ CREATE TABLE TIME {
 };
 
 CREATE TABLE FASE {
-    id_fase         INT PRIMARY_KEY AUTO_INCREMENT,
-    nome            VARCHAR(30),
-    ordem           INT,
-    tipo_disputa    VARCHAR(20),
+    id_fase       INT PRIMARY_KEY AUTO_INCREMENT,
+    nome          VARCHAR(30),
+    ordem         INT,
+    tipo_disputa  VARCHAR(20),
 
-}
+};
 
 CREATE TABLE PARTIDA {
-    id_partida                  INT PRIMARY_KEY AUTO_INCREMENT,
-    data_hora                   DATETIME,
-    placar_penaltis_visitante   INT,
-    placar_penaltis_mandante    INT,
-    placar_visitante            INT,
-    placar_mandante             INT,
-    status_partida              VARCHAR(20),
+    id_partida                INT PRIMARY_KEY AUTO_INCREMENT,
+    data_hora                 DATETIME,
+    placar_penaltis_visitante INT,
+    placar_penaltis_mandante  INT,
+    placar_visitante          INT,
+    placar_mandante           INT,
+    status_partida            VARCHAR(20),
 };
 
 CREATE TABLE ESTADIO {
@@ -80,4 +80,33 @@ CREATE TABLE CARTAO {
     id_cartao INT PRIMARY_KEY AUTO_INCREMENT,
     tipo_cartao VARCHAR(10),
     minuto VARCHAR(8),
-}
+    motivo VARCHAR(30),
+};
+
+CREATE TABLE GOL {
+    id_gol INT PRIMARY_KEY AUTO_INCREMENT,
+    minuto VARCHAR(8),
+    tipo VARCHAR(30),
+};
+
+-- fim das entidades fortes
+
+-- inicio entidades fracas 
+
+CREATE TABLE CONTRATO_JOGADOR {
+    id_contrato             INT PRIMARY_KEY AUTO_INCREMENT,
+    status_contrato_jogador VARCHAR(20),
+    data_fim                DATETIME,
+    data_inicio             DATETIME,
+    numero_camisa           INT,
+    tipo_vinculo            VARCHAR(20),
+};
+
+CREATE TABLE CONTRATO_TECNICO {
+    id_contrato             INT PRIMARY_KEY AUTO_INCREMENT,
+    status_contrato_tecnico VARCHAR(20),
+    data_fim                DATETIME,
+    data_inicio             DATETIME,
+    numero_camisa           INT,
+    tipo_vinculo            VARCHAR(20),
+};
