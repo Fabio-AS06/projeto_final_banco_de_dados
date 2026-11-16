@@ -52,11 +52,11 @@ CREATE TABLE ESTADIO {
 };
 
 CREATE TABLE TECNICO {
-    id_tecnico      INT PRIMARY_KEY AUTO_INCREMENT,
-    nome            VARCHAR(100),
-    nacionalidade   VARCHAR(40),
+    id_tecnico       INT PRIMARY_KEY AUTO_INCREMENT,
+    nome             VARCHAR(100),
+    nacionalidade    VARCHAR(40),
     licenca_formacao VARCHAR(15),
-    data_nascimento DATETIME,
+    data_nascimento  DATETIME,
 };
 
 CREATE TABLE JOGADOR{
@@ -77,16 +77,17 @@ CREATE TABLE PREMIACAO {
 };
 
 CREATE TABLE CARTAO {
-    id_cartao INT PRIMARY_KEY AUTO_INCREMENT,
+    id_cartao   INT PRIMARY_KEY AUTO_INCREMENT,
     tipo_cartao VARCHAR(10),
-    minuto VARCHAR(8),
-    motivo VARCHAR(30),
+    minuto      VARCHAR(8),
+    motivo      VARCHAR(30),
+    data_cartao DATE,
 };
 
 CREATE TABLE GOL {
-    id_gol INT PRIMARY_KEY AUTO_INCREMENT,
-    minuto VARCHAR(8),
-    tipo VARCHAR(30),
+    id_gol  INT PRIMARY_KEY AUTO_INCREMENT,
+    minuto  VARCHAR(8),
+    tipo    VARCHAR(30),
 };
 
 -- fim das entidades fortes
