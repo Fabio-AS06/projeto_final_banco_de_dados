@@ -1,5 +1,6 @@
-CREATE DATABASE IF NOT EXISTS campeonato;
-USE	campeonato;
+DROP DATABASE IF EXISTS campeonato;
+CREATE DATABASE campeonato;
+USE campeonato;
 
 CREATE TABLE COMPETICAO (
     id_competicao   INT PRIMARY KEY AUTO_INCREMENT,
@@ -30,11 +31,11 @@ CREATE TABLE TECNICO (
     id_tecnico       INT PRIMARY KEY AUTO_INCREMENT,
     nome             VARCHAR(100),
     nacionalidade    VARCHAR(40),
-    licenca_formacao VARCHAR(15),
+    licenca_formacao VARCHAR(50),
     data_nascimento  DATETIME
 );
 
-DROP TABLE JOGADOR;
+DROP TABLE IF EXISTS JOGADOR;
 
 CREATE TABLE JOGADOR (
     id_jogador INT PRIMARY KEY AUTO_INCREMENT,
@@ -87,10 +88,10 @@ CREATE TABLE FASE (
 CREATE TABLE PARTIDA (
     id_partida INT PRIMARY KEY AUTO_INCREMENT,
     data_hora DATETIME,
-    placar_penaltis_visitante INT DEFAULT 0, -- ALTERADO: inicia em 0 em vez de NULL
-    placar_penaltis_mandante INT DEFAULT 0,  -- ALTERADO: inicia em 0 em vez de NULL
-    placar_visitante INT DEFAULT 0,          -- ALTERADO: inicia em 0 em vez de NULL
-    placar_mandante INT DEFAULT 0,           -- ALTERADO: inicia em 0 em vez de NULL
+    placar_penaltis_visitante INT DEFAULT 0,
+    placar_penaltis_mandante INT DEFAULT 0,
+    placar_visitante INT DEFAULT 0,
+    placar_mandante INT DEFAULT 0,
     status_partida VARCHAR(20),
     id_fase INT NOT NULL,
     id_time_mandante INT NOT NULL,
