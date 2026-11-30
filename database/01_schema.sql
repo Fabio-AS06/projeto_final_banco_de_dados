@@ -182,6 +182,31 @@ CREATE TABLE CONTRATO_TECNICO (
 		FOREIGN KEY (id_time) REFERENCES TIME (id_time),
 	CONSTRAINT fk_contrato_tec_tecnico
 		FOREIGN KEY (id_tecnico) REFERENCES TECNICO (id_tecnico)
+<<<<<<< Updated upstream
+);
+
+CREATE TABLE PARTIDA_ARBITRO (
+	id_partida INT NOT NULL,
+    id_arbitro INT NOT NULL,
+    funcao	   VARCHAR(30) DEFAULT 'Principal',
+    PRIMARY KEY (id_partida, id_arbitro),
+    CONSTRAINT fk_pa_partida
+		FOREIGN KEY (id_partida) REFERENCES PARTIDA (id_partida),
+	CONSTRAINT fk_pa_arbitro
+		FOREIGN KEY (id_arbitro) REFERENCES ARBITRO (id_arbitro)
+);
+
+CREATE TABLE PARTIDA_JOGADOR (
+	id_partida	INT NOT NULL,
+    id_jogador	INT NOT NULL,
+    titular		BOOLEAN DEFAULT TRUE,
+    PRIMARY KEY (id_partida, id_jogador),
+    CONSTRAINT fk_pj_partida
+		FOREIGN KEY (id_partida) REFERENCES PARTIDA (id_partida),
+	CONSTRAINT fk_pj_jogador
+		FOREIGN KEY (id_jogador) REFERENCES JOGADOR (id_jogador)
+=======
+>>>>>>> Stashed changes
 );
 
 CREATE TABLE PARTIDA_ARBITRO (
