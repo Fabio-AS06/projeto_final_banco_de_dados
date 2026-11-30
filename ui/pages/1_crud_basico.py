@@ -48,13 +48,13 @@ with aba_j:
             try:
                 if op == "Inserir":
                     jogador_repo.inserir(nome_completo, nome_conhecido, posicao, pe, nacionalidade, nasc, altura, foto)
-                    st.success("Jogador inserido!")
+                    st.toast("Jogador inserido!", icon="✅")
                 else:
                     jogador_repo.atualizar(id_j, nome_completo, nome_conhecido, posicao, pe, nacionalidade, nasc, altura, foto)
-                    st.success("Jogador atualizado!")
+                    st.toast("Jogador atualizado!", icon="✅")
                 st.rerun()
             except Exception as e:
-                st.error(str(e))
+                st.toast(str(e), icon="❌")
 
     else:  # Excluir
         ids = {f"{j['id_jogador']} – {j['nome_conhecido']}": j['id_jogador'] for j in jogadores}
@@ -62,10 +62,10 @@ with aba_j:
         if st.button("Excluir jogador"):
             try:
                 jogador_repo.excluir(ids[sel])
-                st.success("Jogador excluído!")
+                st.toast("Jogador excluído!", icon="✅")
                 st.rerun()
             except Exception as e:
-                st.error(str(e))
+                st.toast(str(e), icon="❌")
 
 # times
 with aba_t:
@@ -95,13 +95,13 @@ with aba_t:
             try:
                 if op == "Inserir":
                     time_repo.inserir(nome_fantasia, nome_oficial, sigla, fundacao, cidade, estado_pais)
-                    st.success("Time inserido!")
+                    st.toast("Time inserido!", icon="✅")
                 else:
                     time_repo.atualizar(ids[sel], nome_fantasia, nome_oficial, sigla, fundacao, cidade, estado_pais)
-                    st.success("Time atualizado!")
+                    st.toast("Time atualizado!", icon="✅")
                 st.rerun()
             except Exception as e:
-                st.error(str(e))
+                st.toast(str(e), icon="❌")
 
     else:
         ids = {f"{t['id_time']} – {t['nome_fantasia']}": t['id_time'] for t in times}
@@ -109,10 +109,10 @@ with aba_t:
         if st.button("Excluir time"):
             try:
                 time_repo.excluir(ids[sel])
-                st.success("Time excluído!")
+                st.toast("Time excluído!", icon="✅")
                 st.rerun()
             except Exception as e:
-                st.error(str(e))
+                st.toast(str(e), icon="❌")
 
 # partidas
 with aba_p:
@@ -142,10 +142,10 @@ with aba_p:
                 from datetime import datetime
                 dh = datetime.strptime(data_hora, "%Y-%m-%d %H:%M") if isinstance(data_hora, str) else data_hora
                 partida_repo.criar_partida(dh, status, ids_f[fase_sel], ids_t[mand_sel], ids_t[visit_sel], ids_e[est_sel])
-                st.success("Partida criada!")
+                st.toast("Partida criada!", icon="✅")
                 st.rerun()
             except Exception as e:
-                st.error(str(e))
+                st.toast(str(e), icon="❌")
 
     else:
         ids = {f"{p['id_partida']} – {p['mandante']} x {p['visitante']} ({p['data_hora']})": p['id_partida'] for p in partidas}
@@ -153,7 +153,7 @@ with aba_p:
         if st.button("Excluir partida"):
             try:
                 partida_repo.excluir_partida(ids[sel])
-                st.success("Partida excluída!")
+                st.toast("Partida excluída!", icon="✅")
                 st.rerun()
             except Exception as e:
-                st.error(str(e))
+                st.toast(str(e), icon="❌")
