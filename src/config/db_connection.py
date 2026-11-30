@@ -19,6 +19,7 @@ def get_connection():
             password=os.getenv("DB_PASSWORD", ""),
             database=os.getenv("DB_NAME", "campeonato"),
             charset="utf8mb4",
+            use_unicode=True,
         )
         return connection
     except Error as e:
