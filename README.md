@@ -1,4 +1,4 @@
-# Gerenciador de Campeonatos e Profissionais de Futebol
+# Gerenciador de Campeonatos de Futebol
 
 Projeto final da disciplina **Banco de Dados** (Departamento de Ciência da Computação — Universidade de Brasília), desenvolvido com **MySQL**, **Python** e **Streamlit**.
 
