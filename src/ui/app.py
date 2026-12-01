@@ -57,7 +57,7 @@ def testar_conexao() -> None:
 # ---------------------------------------------------------------------------
 # Boas-vindas e instruções
 # ---------------------------------------------------------------------------
-st.title("MR Campeonato")
+st.title("Mr. Campeonato")
 st.caption("Sistema de gestão de campeonatos de futebol")
 
 st.markdown(
