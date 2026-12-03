@@ -1,5 +1,8 @@
 """Utilitários de interface compartilhados entre as páginas Streamlit."""
 
+import pandas as pd
+import streamlit as st
+
 
 def _percorrer_causas(erro: Exception):
     """Percorre a cadeia de exceções (__cause__/__context__)."""
@@ -65,3 +68,41 @@ def mensagem_erro_banco(erro: Exception) -> str:
         return str(erro)
 
     return f"Erro ao acessar o banco de dados: {erro}"
+
+
+def linhas_para_csv(linhas) -> bytes:
+    """Converte linhas (lista de dicts ou DataFrame) em CSV compatível com Excel."""
+    if isinstance(linhas, pd.DataFrame):
+        df = linhas
+    else:
+        df = pd.DataFrame(linhas)
+    return df.to_csv(index=False).encode("utf-8-sig")
+
+
+def botao_download_csv(
+    rotulo: str, dados, nome_arquivo: str, key: str
+) -> None:
+    """Renderiza um botão de download CSV apenas quando há dados."""
+    if dados is None or len(dados) == 0:
+        return
+    st.download_button(
+        rotulo,
+        data=linhas_para_csv(dados),
+        file_name=nome_arquivo,
+        mime="text/csv",
+        key=key,
+    )
+
+
+def sanitizar_linhas(linhas: list[dict]) -> list[dict]:
+    """Troca valores binários por um resumo textual, evitando bytes na tela."""
+    resultado = []
+    for linha in linhas:
+        nova = {}
+        for coluna, valor in linha.items():
+            if isinstance(valor, (bytes, bytearray, memoryview)):
+                nova[coluna] = f"<binário: {len(bytes(valor))} bytes>"
+            else:
+                nova[coluna] = valor
+        resultado.append(nova)
+    return resultado
