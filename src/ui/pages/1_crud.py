@@ -11,7 +11,7 @@ jogador_repo = JogadorRepository()
 time_repo = TimeRepository()
 partida_repo = PartidaRepository()
 
-st.title("CRUD Básico")
+st.title("CRUD")
 aba_j, aba_t, aba_p = st.tabs(["Jogadores", "Times", "Partidas"])
 
 # jogadores
@@ -44,13 +44,36 @@ with aba_j:
         foto_up         = st.file_uploader("Foto (opcional)", type=["jpg","jpeg","png"])
 
         if st.button("Salvar jogador"):
+            if not nome_completo.strip() or not nacionalidade.strip():
+                st.toast("Preencha os campos obrigatórios: Nome completo e Nacionalidade.", icon="⚠️")
+                st.stop()
+
             foto = foto_up.read() if foto_up else None
             try:
                 if op == "Inserir":
-                    jogador_repo.inserir(nome_completo, nome_conhecido, posicao, pe, nacionalidade, nasc, altura, foto)
+                    jogador_repo.inserir(
+                        nome_completo.strip(),
+                        nome_conhecido.strip() or None, 
+                        posicao,
+                        pe,
+                        nacionalidade.strip(),
+                        nasc,
+                        altura,
+                        foto
+                    )
                     st.toast("Jogador inserido!", icon="✅")
                 else:
-                    jogador_repo.atualizar(id_j, nome_completo, nome_conhecido, posicao, pe, nacionalidade, nasc, altura, foto)
+                    jogador_repo.atualizar(
+                        id_j,
+                        nome_completo.strip(),
+                        nome_conhecido.strip() or None,
+                        posicao,
+                        pe,
+                        nacionalidade.strip(),
+                        nasc,
+                        altura,
+                        foto
+                    )
                     st.toast("Jogador atualizado!", icon="✅")
                 st.rerun()
             except Exception as e:
@@ -92,12 +115,31 @@ with aba_t:
         estado_pais   = st.text_input("Estado/País", value=tm.get("estado_pais", ""))
 
         if st.button("Salvar time"):
+            if not nome_fantasia.strip() or not sigla.strip():
+                st.toast("Preencha os campos obrigatórios: Nome fantasia e Sigla.", icon="⚠️")
+                st.stop()
+
             try:
                 if op == "Inserir":
-                    time_repo.inserir(nome_fantasia, nome_oficial, sigla, fundacao, cidade, estado_pais)
+                    time_repo.inserir(
+                        nome_fantasia.strip(),
+                        nome_oficial.strip() or None,
+                        sigla.strip().upper(),
+                        fundacao,
+                        cidade.strip() or None,
+                        estado_pais.strip() or None
+                    )
                     st.toast("Time inserido!", icon="✅")
                 else:
-                    time_repo.atualizar(ids[sel], nome_fantasia, nome_oficial, sigla, fundacao, cidade, estado_pais)
+                    time_repo.atualizar(
+                        ids[sel],
+                        nome_fantasia.strip(),
+                        nome_oficial.strip() or None,
+                        sigla.strip().upper(),
+                        fundacao,
+                        cidade.strip() or None,
+                        estado_pais.strip() or None
+                    )
                     st.toast("Time atualizado!", icon="✅")
                 st.rerun()
             except Exception as e:

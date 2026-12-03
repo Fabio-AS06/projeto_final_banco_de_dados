@@ -7,7 +7,6 @@ from pathlib import Path
 import mysql.connector
 import streamlit as st
 
-# Garante que o pacote "src" seja importável quando o app é iniciado de ui/.
 ROOT_DIR = Path(__file__).resolve().parents[1]
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
@@ -54,9 +53,9 @@ def testar_conexao() -> None:
             )
 
 
-# ---------------------------------------------------------------------------
+
 # Boas-vindas e instruções
-# ---------------------------------------------------------------------------
+
 st.title("Mr. Campeonato")
 st.caption("Sistema de gestão de campeonatos de futebol")
 
@@ -72,7 +71,7 @@ contratos de um campeonato de futebol.
 col1, col2, col3 = st.columns(3)
 with col1:
     with st.container(border=True):
-        st.subheader("📋 CRUD Básico")
+        st.subheader("📋 CRUD")
         st.write(
             "Cadastro, consulta, atualização e exclusão dos registros "
             "principais, como times, jogadores, estádios e árbitros."
@@ -107,9 +106,8 @@ st.markdown(
 
 st.divider()
 
-# ---------------------------------------------------------------------------
 # Teste rápido de conexão
-# ---------------------------------------------------------------------------
+
 st.subheader("Teste de conexão com o MySQL")
 st.write(
     "O teste abaixo executa uma listagem simples na tabela **TIME** apenas para "

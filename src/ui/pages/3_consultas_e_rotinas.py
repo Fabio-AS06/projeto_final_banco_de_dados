@@ -20,7 +20,6 @@ aba_partidas, aba_artilharia, aba_transferencia = st.tabs([
 # VIEW: vw_resumo_partidas 
 with aba_partidas:
     st.subheader("Resumo de Partidas")
-    st.caption("Consulta a view vw_resumo_partidas — substitui todos os IDs pelos nomes reais.")
     try:
         dados = RelatoriosRepository().consultar_resumo_partidas()
         if dados:
@@ -33,7 +32,6 @@ with aba_partidas:
 # VIEW: vw_artilharia
 with aba_artilharia:
     st.subheader("Ranking de Artilharia")
-    st.caption("Consulta a view vw_artilharia — gols marcados por jogador em cada competição (gols contra excluídos).")
     try:
         dados = RelatoriosRepository().consultar_artilharia()
         if dados:
@@ -46,7 +44,6 @@ with aba_artilharia:
 # PROCEDURE: sp_transferir_jogador
 with aba_transferencia:
     st.subheader("Transferir Jogador")
-    st.caption("Executa a procedure sp_transferir_jogador — encerra o contrato ativo e cria um novo no time de destino.")
     try:
         jogadores = JogadorRepository().listar_todos()
         times = TimeRepository().listar_todos()
