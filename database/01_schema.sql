@@ -29,7 +29,7 @@ CREATE TABLE ESTADIO (
 
 CREATE TABLE TECNICO (
     id_tecnico       INT PRIMARY KEY AUTO_INCREMENT,
-    nome             VARCHAR(100),
+    nome             VARCHAR(100) NOT NULL,
     nacionalidade    VARCHAR(40),
     licenca_formacao VARCHAR(50),
     data_nascimento  DATETIME
@@ -41,8 +41,8 @@ CREATE TABLE JOGADOR (
     id_jogador INT PRIMARY KEY AUTO_INCREMENT,
     pe_preferencial VARCHAR(8),
     posicao_principal VARCHAR(10),
-    nacionalidade VARCHAR(20),
-    nome_completo VARCHAR(100),
+    nacionalidade VARCHAR(20) NOT NULL,
+    nome_completo VARCHAR(100) NOT NULL,
     nome_conhecido VARCHAR(20),
     data_nascimento DATE,
     altura_cm INT,
@@ -51,7 +51,7 @@ CREATE TABLE JOGADOR (
 
 CREATE TABLE ARBITRO (
 	id_arbitro			INT PRIMARY KEY AUTO_INCREMENT,
-    nome				VARCHAR(100),
+    nome				VARCHAR(100) NOT NULL,
 	data_nascimento 	DATE,
     nacionalidade		VARCHAR(40),
     categoria_federacao VARCHAR(30)
