@@ -1,0 +1,12 @@
+# Ambiente virtual e cache do Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Arquivo com a senha real do banco (fica só no PC de cada membro)
+.env
+
+# Arquivos de sistema e editor
+.DS_Store
+.vscode/

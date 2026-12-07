@@ -1,5 +1,6 @@
-CREATE DATABASE IF NOT EXISTS campeonato;
-USE	campeonato;
+DROP DATABASE IF EXISTS campeonato;
+CREATE DATABASE campeonato;
+USE campeonato;
 
 CREATE TABLE COMPETICAO (
     id_competicao   INT PRIMARY KEY AUTO_INCREMENT,
@@ -30,19 +31,22 @@ CREATE TABLE TECNICO (
     id_tecnico       INT PRIMARY KEY AUTO_INCREMENT,
     nome             VARCHAR(100),
     nacionalidade    VARCHAR(40),
-    licenca_formacao VARCHAR(15),
+    licenca_formacao VARCHAR(50),
     data_nascimento  DATETIME
 );
 
-CREATE TABLE JOGADOR(
-    id_jogador          INT PRIMARY KEY AUTO_INCREMENT,
-    pe_preferencial     VARCHAR(8),
-    posicao_principal   VARCHAR(10),
-    nacionalidade       VARCHAR(20),
-    nome_completo       VARCHAR(100),
-    nome_conhecido      VARCHAR(20),
-    data_nascimento     DATE,
-    altura_cm           INT
+DROP TABLE IF EXISTS JOGADOR;
+
+CREATE TABLE JOGADOR (
+    id_jogador INT PRIMARY KEY AUTO_INCREMENT,
+    pe_preferencial VARCHAR(8),
+    posicao_principal VARCHAR(10),
+    nacionalidade VARCHAR(20),
+    nome_completo VARCHAR(100),
+    nome_conhecido VARCHAR(20),
+    data_nascimento DATE,
+    altura_cm INT,
+    foto LONGBLOB NULL -- armazena a foto binária do jogador
 );
 
 CREATE TABLE ARBITRO (
@@ -82,27 +86,22 @@ CREATE TABLE FASE (
 );
 
 CREATE TABLE PARTIDA (
-    id_partida                INT PRIMARY KEY AUTO_INCREMENT,
-    data_hora                 DATETIME,
-    placar_penaltis_visitante INT,
-    placar_penaltis_mandante  INT,
-    placar_visitante          INT,
-    placar_mandante           INT,
-    status_partida            VARCHAR(20),
-    id_fase					  INT NOT NULL,
-    id_time_mandante		  INT NOT NULL,
-    id_time_visitante		  INT NOT NULL,
-    id_estadio				  INT NOT NULL,
-    CONSTRAINT chk_times_distintos
-		CHECK (id_time_mandante <> id_time_visitante),
-	CONSTRAINT fk_partida_fase
-		FOREIGN KEY (id_fase) REFERENCES FASE (id_fase),
-	CONSTRAINT fk_partida_mandante
-		FOREIGN KEY (id_time_mandante) REFERENCES TIME (id_time),
-	CONSTRAINT fk_partida_visitante
-		FOREIGN KEY (id_time_visitante) REFERENCES TIME (id_time),
-	CONSTRAINT fk_partida_estadio
-		FOREIGN KEY (id_estadio) REFERENCES ESTADIO (id_estadio)
+    id_partida INT PRIMARY KEY AUTO_INCREMENT,
+    data_hora DATETIME,
+    placar_penaltis_visitante INT DEFAULT 0,
+    placar_penaltis_mandante INT DEFAULT 0,
+    placar_visitante INT DEFAULT 0,
+    placar_mandante INT DEFAULT 0,
+    status_partida VARCHAR(20),
+    id_fase INT NOT NULL,
+    id_time_mandante INT NOT NULL,
+    id_time_visitante INT NOT NULL,
+    id_estadio INT NOT NULL,
+    CONSTRAINT chk_times_distintos CHECK (id_time_mandante <> id_time_visitante),
+    CONSTRAINT fk_partida_fase FOREIGN KEY (id_fase) REFERENCES FASE (id_fase),
+    CONSTRAINT fk_partida_mandante FOREIGN KEY (id_time_mandante) REFERENCES TIME (id_time),
+    CONSTRAINT fk_partida_visitante FOREIGN KEY (id_time_visitante) REFERENCES TIME (id_time),
+    CONSTRAINT fk_partida_estadio FOREIGN KEY (id_estadio) REFERENCES ESTADIO (id_estadio)
 );
 
 CREATE TABLE PREMIACAO (
