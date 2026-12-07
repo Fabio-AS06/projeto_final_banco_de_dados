@@ -32,6 +32,27 @@ class BaseRepository:
             cursor.close()
             conn.close()
 
+    def fetch_limitado(
+        self, query: str, params: tuple = (), limite: int = 500
+    ) -> tuple[list[dict], bool]:
+        """Executa um SELECT e devolve (linhas, houve_truncamento).
+
+        Busca ``limite + 1`` linhas para saber se o resultado foi cortado, sem
+        carregar tabelas inteiras na memória.
+        """
+        conn = get_connection()
+        cursor = conn.cursor(dictionary=True)
+        try:
+            cursor.execute(query, params)
+            linhas = cursor.fetchmany(limite + 1)
+            truncado = len(linhas) > limite
+            return linhas[:limite], truncado
+        except Error as e:
+            raise self._tratar_erro_mysql(e) from e
+        finally:
+            cursor.close()
+            conn.close()
+
     def fetch_one(self, query: str, params: tuple = ()) -> dict | None:
         conn = get_connection()
         cursor = conn.cursor(dictionary=True)

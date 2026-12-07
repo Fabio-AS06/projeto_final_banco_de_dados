@@ -10,7 +10,7 @@ CREATE TABLE COMPETICAO (
 );
 
 CREATE TABLE TIME (
-    nome_fantasia VARCHAR(30),
+    nome_fantasia VARCHAR(30) NOT NULL,
     id_time       INT PRIMARY KEY AUTO_INCREMENT,
     data_fundacao DATE,
     estado_pais   VARCHAR(20),
@@ -29,8 +29,8 @@ CREATE TABLE ESTADIO (
 
 CREATE TABLE TECNICO (
     id_tecnico       INT PRIMARY KEY AUTO_INCREMENT,
-    nome             VARCHAR(100),
-    nacionalidade    VARCHAR(40),
+    nome             VARCHAR(100) NOT NULL,
+    nacionalidade    VARCHAR(40) NOT NULL,
     licenca_formacao VARCHAR(50),
     data_nascimento  DATETIME
 );
@@ -41,8 +41,8 @@ CREATE TABLE JOGADOR (
     id_jogador INT PRIMARY KEY AUTO_INCREMENT,
     pe_preferencial VARCHAR(8),
     posicao_principal VARCHAR(10),
-    nacionalidade VARCHAR(20),
-    nome_completo VARCHAR(100),
+    nacionalidade VARCHAR(20) NOT NULL,
+    nome_completo VARCHAR(100) NOT NULL,
     nome_conhecido VARCHAR(20),
     data_nascimento DATE,
     altura_cm INT,
@@ -51,9 +51,9 @@ CREATE TABLE JOGADOR (
 
 CREATE TABLE ARBITRO (
 	id_arbitro			INT PRIMARY KEY AUTO_INCREMENT,
-    nome				VARCHAR(100),
+    nome				VARCHAR(100) NOT NULL,
 	data_nascimento 	DATE,
-    nacionalidade		VARCHAR(40),
+    nacionalidade		VARCHAR(40) NOT NULL,
     categoria_federacao VARCHAR(30)
 );
 

@@ -7,7 +7,7 @@ from pathlib import Path
 import streamlit as st
 
 # Garante que o pacote "src" seja importável quando o app é iniciado de ui/.
-ROOT_DIR = Path(__file__).resolve().parents[2]
+ROOT_DIR = Path(__file__).resolve().parents[3]
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
@@ -15,7 +15,7 @@ from src.repositories.contrato_repository import ContratoRepository  # noqa: E40
 from src.repositories.jogador_repository import JogadorRepository  # noqa: E402
 from src.repositories.partida_repository import PartidaRepository  # noqa: E402
 from src.repositories.time_repository import TimeRepository  # noqa: E402
-from src.ui_utils import mensagem_erro_banco  # noqa: E402
+from src.ui_utils import botao_download_csv, mensagem_erro_banco  # noqa: E402
 
 st.title("Operações Relacionais")
 st.caption(
@@ -321,6 +321,12 @@ else:
             "estadio": st.column_config.TextColumn("Estádio"),
             "status_partida": st.column_config.TextColumn("Status"),
         },
+    )
+    botao_download_csv(
+        "⬇️ Exportar partidas e placares (CSV)",
+        partidas_exibicao,
+        "partidas_placar.csv",
+        "dl_operacoes_partidas",
     )
     st.caption(
         "Os placares são recalculados pelo trigger trg_atualiza_placar_gol "

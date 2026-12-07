@@ -1,7 +1,7 @@
 import sys
 from pathlib import Path
 
-ROOT_DIR = Path(__file__).resolve().parents[2]
+ROOT_DIR = Path(__file__).resolve().parents[3]
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
@@ -10,6 +10,7 @@ from src.repositories.relatorios_repository import RelatoriosRepository
 from src.repositories.contrato_repository import ContratoRepository
 from src.repositories.jogador_repository import JogadorRepository
 from src.repositories.time_repository import TimeRepository
+from src.ui_utils import botao_download_csv
 
 st.title("Consultas e Rotinas")
 
@@ -20,11 +21,16 @@ aba_partidas, aba_artilharia, aba_transferencia = st.tabs([
 # VIEW: vw_resumo_partidas 
 with aba_partidas:
     st.subheader("Resumo de Partidas")
-    st.caption("Consulta a view vw_resumo_partidas — substitui todos os IDs pelos nomes reais.")
     try:
         dados = RelatoriosRepository().consultar_resumo_partidas()
         if dados:
             st.dataframe(dados, use_container_width=True, hide_index=True)
+            botao_download_csv(
+                "⬇️ Exportar resumo (CSV)",
+                dados,
+                "resumo_partidas.csv",
+                "dl_resumo_partidas",
+            )
         else:
             st.info("Nenhuma partida encontrada.")
     except Exception as e:
@@ -33,11 +39,16 @@ with aba_partidas:
 # VIEW: vw_artilharia
 with aba_artilharia:
     st.subheader("Ranking de Artilharia")
-    st.caption("Consulta a view vw_artilharia — gols marcados por jogador em cada competição (gols contra excluídos).")
     try:
         dados = RelatoriosRepository().consultar_artilharia()
         if dados:
             st.dataframe(dados, use_container_width=True, hide_index=True)
+            botao_download_csv(
+                "⬇️ Exportar artilharia (CSV)",
+                dados,
+                "artilharia.csv",
+                "dl_artilharia",
+            )
         else:
             st.info("Nenhum gol registrado ainda.")
     except Exception as e:
@@ -46,7 +57,6 @@ with aba_artilharia:
 # PROCEDURE: sp_transferir_jogador
 with aba_transferencia:
     st.subheader("Transferir Jogador")
-    st.caption("Executa a procedure sp_transferir_jogador — encerra o contrato ativo e cria um novo no time de destino.")
     try:
         jogadores = JogadorRepository().listar_todos()
         times = TimeRepository().listar_todos()
@@ -86,3 +96,9 @@ with aba_transferencia:
         st.subheader("Contratos ativos")
         if contratos:
             st.dataframe(contratos, use_container_width=True, hide_index=True)
+            botao_download_csv(
+                "⬇️ Exportar contratos (CSV)",
+                contratos,
+                "contratos_ativos.csv",
+                "dl_contratos_ativos",
+            )

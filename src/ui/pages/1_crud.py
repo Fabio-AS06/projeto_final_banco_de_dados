@@ -1,17 +1,22 @@
-import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
+import sys
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parents[3]
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
 
 import streamlit as st
 from datetime import date
 from src.repositories.jogador_repository import JogadorRepository
 from src.repositories.time_repository import TimeRepository
 from src.repositories.partida_repository import PartidaRepository
+from src.ui_utils import botao_download_csv
 
 jogador_repo = JogadorRepository()
 time_repo = TimeRepository()
 partida_repo = PartidaRepository()
 
-st.title("CRUD Básico")
+st.title("CRUD")
 aba_j, aba_t, aba_p = st.tabs(["Jogadores", "Times", "Partidas"])
 
 # jogadores
@@ -20,6 +25,12 @@ with aba_j:
     jogadores = jogador_repo.listar_todos()
     if jogadores:
         st.dataframe(jogadores, use_container_width=True)
+        botao_download_csv(
+            "⬇️ Exportar jogadores (CSV)",
+            jogadores,
+            "jogadores.csv",
+            "dl_crud_jogadores",
+        )
 
     op = st.radio("Operação", ["Inserir", "Atualizar", "Excluir"], horizontal=True, key="op_j")
 
@@ -44,13 +55,36 @@ with aba_j:
         foto_up         = st.file_uploader("Foto (opcional)", type=["jpg","jpeg","png"])
 
         if st.button("Salvar jogador"):
+            if not nome_completo.strip() or not nacionalidade.strip():
+                st.toast("Preencha os campos obrigatórios: Nome completo e Nacionalidade.", icon="⚠️")
+                st.stop()
+
             foto = foto_up.read() if foto_up else None
             try:
                 if op == "Inserir":
-                    jogador_repo.inserir(nome_completo, nome_conhecido, posicao, pe, nacionalidade, nasc, altura, foto)
+                    jogador_repo.inserir(
+                        nome_completo.strip(),
+                        nome_conhecido.strip() or None, 
+                        posicao,
+                        pe,
+                        nacionalidade.strip(),
+                        nasc,
+                        altura,
+                        foto
+                    )
                     st.toast("Jogador inserido!", icon="✅")
                 else:
-                    jogador_repo.atualizar(id_j, nome_completo, nome_conhecido, posicao, pe, nacionalidade, nasc, altura, foto)
+                    jogador_repo.atualizar(
+                        id_j,
+                        nome_completo.strip(),
+                        nome_conhecido.strip() or None,
+                        posicao,
+                        pe,
+                        nacionalidade.strip(),
+                        nasc,
+                        altura,
+                        foto
+                    )
                     st.toast("Jogador atualizado!", icon="✅")
                 st.rerun()
             except Exception as e:
@@ -73,6 +107,9 @@ with aba_t:
     times = time_repo.listar_todos()
     if times:
         st.dataframe(times, use_container_width=True)
+        botao_download_csv(
+            "⬇️ Exportar times (CSV)", times, "times.csv", "dl_crud_times"
+        )
 
     op = st.radio("Operação", ["Inserir", "Atualizar", "Excluir"], horizontal=True, key="op_t")
 
@@ -92,12 +129,31 @@ with aba_t:
         estado_pais   = st.text_input("Estado/País", value=tm.get("estado_pais", ""))
 
         if st.button("Salvar time"):
+            if not nome_fantasia.strip() or not sigla.strip():
+                st.toast("Preencha os campos obrigatórios: Nome fantasia e Sigla.", icon="⚠️")
+                st.stop()
+
             try:
                 if op == "Inserir":
-                    time_repo.inserir(nome_fantasia, nome_oficial, sigla, fundacao, cidade, estado_pais)
+                    time_repo.inserir(
+                        nome_fantasia.strip(),
+                        nome_oficial.strip() or None,
+                        sigla.strip().upper(),
+                        fundacao,
+                        cidade.strip() or None,
+                        estado_pais.strip() or None
+                    )
                     st.toast("Time inserido!", icon="✅")
                 else:
-                    time_repo.atualizar(ids[sel], nome_fantasia, nome_oficial, sigla, fundacao, cidade, estado_pais)
+                    time_repo.atualizar(
+                        ids[sel],
+                        nome_fantasia.strip(),
+                        nome_oficial.strip() or None,
+                        sigla.strip().upper(),
+                        fundacao,
+                        cidade.strip() or None,
+                        estado_pais.strip() or None
+                    )
                     st.toast("Time atualizado!", icon="✅")
                 st.rerun()
             except Exception as e:
@@ -120,6 +176,12 @@ with aba_p:
     partidas = partida_repo.listar_partidas()
     if partidas:
         st.dataframe(partidas, use_container_width=True)
+        botao_download_csv(
+            "⬇️ Exportar partidas (CSV)",
+            partidas,
+            "partidas.csv",
+            "dl_crud_partidas",
+        )
 
     op = st.radio("Operação", ["Criar", "Excluir"], horizontal=True, key="op_p")
 
