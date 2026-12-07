@@ -1,7 +1,5 @@
 USE campeonato;
 
--- 1. VIEWS (Consultas consolidadas para exibição na interface Streamlit)
-
 -- View 1: Resumo completo das partidas (substitui IDs pelos nomes reais)
 CREATE OR REPLACE VIEW vw_resumo_partidas AS
 SELECT 
