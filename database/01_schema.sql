@@ -57,8 +57,6 @@ CREATE TABLE ARBITRO (
     categoria_federacao VARCHAR(30)
 );
 
--- entidades fortes com chaves estrangeiras
-
 CREATE TABLE EDICAO (
     id_edicao   			INT PRIMARY KEY AUTO_INCREMENT,
     data_inicio 			DATE,
@@ -149,10 +147,6 @@ CREATE TABLE GOL (
 	CONSTRAINT fk_gol_assistente
 		FOREIGN KEY (id_jogador_assistente) REFERENCES JOGADOR (id_jogador)
 );
-
--- fim das entidades fortes
-
--- inicio entidades fracas (Entidades Associativas) 
 
 CREATE TABLE CONTRATO_JOGADOR (
     id_contrato             INT PRIMARY KEY AUTO_INCREMENT,
