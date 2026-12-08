@@ -1,7 +1,5 @@
 USE campeonato;
 
--- 1. ENTIDADES INDEPENDENTES (Sem chaves estrangeiras)
-
 INSERT INTO COMPETICAO (tipo_formato, organizacao, nome) VALUES
 ('Pontos Corridos', 'CBF', 'Campeonato Brasileiro Série A'),
 ('Pontos Corridos', 'CBF', 'Campeonato Brasileiro Série B'),
@@ -82,8 +80,6 @@ INSERT INTO ARBITRO (nome, data_nascimento, nacionalidade, categoria_federacao) 
 ('Paulo Cesar Zanovelli', '1990-02-01', 'Brasileira', 'FIFA'),
 ('Rodrigo José Pereira de Lima', '1986-10-14', 'Brasileira', 'FIFA');
 
--- 2. EDIÇÕES, FASES E CONTRATOS
-
 INSERT INTO EDICAO (data_inicio, data_fim, ano, id_competicao, id_time_campeao, id_time_vice_campeao) VALUES
 ('2025-04-12', '2025-12-07', 2025, 1, 9, 2),
 ('2026-04-11', '2026-12-06', 2026, 1, NULL, NULL),
@@ -108,7 +104,6 @@ INSERT INTO FASE (nome, ordem, tipo_disputa, id_edicao) VALUES
 ('Quartas de Final', 2, 'Mata-mata', 5),
 ('Final', 1, 'Jogo Único', 9);
 
--- Contratos dos 16 jogadores com seus respectivos times (1..12) + 2 contratos encerrados
 INSERT INTO CONTRATO_JOGADOR (status_contrato_jogador, data_fim, data_inicio, numero_camisa, tipo_vinculo, id_time, id_jogador) VALUES
 ('Ativo', NULL, '2020-01-23 00:00:00', 9, 'Definitivo', 1, 1),
 ('Ativo', NULL, '2019-01-12 00:00:00', 14, 'Definitivo', 1, 2),
@@ -141,9 +136,6 @@ INSERT INTO CONTRATO_TECNICO (status_contrato_tecnico, data_fim, data_inicio, ti
 ('Ativo', NULL, '2024-04-05 00:00:00', 'CLT', 9, 9),
 ('Ativo', NULL, '2023-09-09 00:00:00', 'CLT', 12, 10);
 
--- 3. PARTIDAS, GOLS (DISPARAM O TRIGGER), CARTÕES, PREMIAÇÕES E ESCALAÇÕES
-
--- Os placares iniciam em 0 e são incrementados automaticamente pelo TRIGGER ao inserir os GOLS abaixo
 INSERT INTO PARTIDA (data_hora, placar_penaltis_visitante, placar_penaltis_mandante, placar_visitante, placar_mandante, status_partida, id_fase, id_time_mandante, id_time_visitante, id_estadio) VALUES
 ('2026-04-11 16:00:00', 0, 0, 0, 0, 'Finalizada', 1, 1, 2, 1),   -- Partida 1: FLA x PAL
 ('2026-04-11 18:30:00', 0, 0, 0, 0, 'Finalizada', 1, 3, 4, 3),   -- Partida 2: SAO x COR
@@ -158,7 +150,6 @@ INSERT INTO PARTIDA (data_hora, placar_penaltis_visitante, placar_penaltis_manda
 ('2026-04-19 18:30:00', 0, 0, 0, 0, 'Agendada', 2, 8, 11, 8),    -- Partida 11: CRU x FLU
 ('2026-04-19 21:00:00', 0, 0, 0, 0, 'Agendada', 2, 12, 10, 10);  -- Partida 12: BAH x VAS
 
--- Cada INSERT abaixo aciona trg_atualiza_placar_gol e atualiza PARTIDA automaticamente
 INSERT INTO GOL (minuto, tipo, id_partida, id_jogador_autor, id_jogador_assistente) VALUES
 ('18', 'Normal', 1, 1, 2),       -- Partida 1: Pedro (FLA) -> 1x0
 ('54', 'Falta', 1, 3, NULL),     -- Partida 1: Estêvão (PAL) -> 1x1
@@ -178,7 +169,6 @@ INSERT INTO GOL (minuto, tipo, id_partida, id_jogador_autor, id_jogador_assisten
 ('61', 'Normal', 7, 4, 3),       -- Partida 7: Raphael Veiga (PAL) -> 1x0
 ('45+1', 'Normal', 8, 1, 2);     -- Partida 8: Pedro (FLA) -> 1x0
 
--- Respeita CHECK (id_jogador IS NOT NULL XOR id_tecnico IS NOT NULL)
 INSERT INTO CARTAO (tipo_cartao, minuto, motivo, data_cartao, id_partida, id_jogador, id_tecnico) VALUES
 ('Amarelo', '22', 'Falta tática', '2026-04-11', 1, 4, NULL),
 ('Amarelo', '67', 'Reclamação', '2026-04-11', 1, NULL, 2),
@@ -236,6 +226,8 @@ INSERT INTO PARTIDA_JOGADOR (id_partida, id_jogador, titular) VALUES
 (5, 14, TRUE),
 (6, 15, TRUE),
 (6, 16, TRUE);
+
+-- Testando as duas Views
 
 SELECT * FROM vw_resumo_partidas;
 SELECT * FROM vw_artilharia;
